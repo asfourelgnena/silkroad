@@ -105,6 +105,11 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
 .sk-flinks a,.sk-social a{color:var(--gold2);font-weight:600}
 .sk-social{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:6px 0 10px}
 .sk-copy{opacity:.85;font-size:14px;margin-top:6px}
+/* visit counter */
+.sk-counter{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 16px;border:1px solid rgba(201,151,63,.55);border-radius:999px;background:rgba(201,151,63,.10);color:var(--gold2);font-size:14px}
+.sk-counter[hidden]{display:none}
+.sk-counter svg{width:16px;height:16px;flex:0 0 auto;opacity:.9}
+.sk-counter b{display:inline-block;color:var(--gold2);font-family:'Cairo',Tahoma,sans-serif;font-size:16px;font-weight:800;letter-spacing:1px}
 /* back to top */
 #bt-top{position:fixed;inset-inline-end:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--ink);color:var(--gold2);box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9990;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s;display:flex;align-items:center;justify-content:center}
 #bt-top.show{opacity:.95;visibility:visible;transform:none}
@@ -257,6 +262,11 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
     <a href="https://www.facebook.com/profile.php?id=61596875974349" rel="noopener" target="_blank">فيسبوك</a>
   </div>
   <div class="sk-copy">© ٢٠٢٦ طريق الحرير — كل الحقوق محفوظة</div>
+  <div class="sk-counter" id="sk-counter" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>عدد الزيارات</span>
+    <b id="sk-visits">٠</b>
+  </div>
 </div></footer>
 
 <button id="bt-top" type="button" aria-label="للأعلى" title="للأعلى">
@@ -355,6 +365,17 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
     form.addEventListener('submit',function(e){e.preventDefault();apply(true)});
     if(btn){btn.addEventListener('click',function(e){e.preventDefault();apply(true)})}
   }
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('sk-counter'),num=document.getElementById('sk-visits');
+  if(!box||!num||!window.fetch){return}
+  function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
+  fetch('https://abacus.jasoncameron.dev/hit/tareeqalharir/home',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){if(d&&typeof d.value==='number'&&isFinite(d.value)){num.textContent=ar(d.value);box.hidden=false}})
+    .catch(function(){});
 })();
 </script>
 </body>
