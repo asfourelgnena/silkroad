@@ -7,11 +7,19 @@
 // لو القوائم فاضية الموقع بيعرض علامة "قريبا".
 window.SITE_CONTENT = {
  videos: [
- {id:'My3RZUUbzYM', title:'٥ مصاريف صغيرة بتاكل مرتبك من غير ما تحس', scheduled:true},
+ {id:'ODlRGt57mTw', title:'الديون ٢ — التفاوض مع الدائن'},
+ {id:'AyOx-lDl_Ss', title:'الديون — إزاي تخرج منها بترتيب'},
+ {id:'My3RZUUbzYM', title:'٥ مصاريف صغيرة بتاكل مرتبك من غير ما تحس'},
  {id:'0tQjOlicb24', title:'لو وفرت ٥٠٠ جنيه كل شهر'},
  {id:'lXSlpsLllVQ', title:'توفير المال من الراتب: ليه فلوسك بتخلص قبل آخر الشهر؟'}
  ],
  shorts: [
+ {id:'6hlRL8XfiVE', title:'الادخار للهدف: ليه بتتأخر وإزاي تصلّح الحساب'},
+ {id:'AGnQFzobnYE', title:'رقم الكيلومتر: عربيتك بتكلفك كام لكل كيلومتر؟'},
+ {id:'kc8uivCOU7w', title:'صندوق المناسبات: ٧٥٠ جنيه كل شهر بدل ما تقترض'},
+ {id:'9ScA8rezEVk', title:'قاعدة ٧٢: فلوسك بتتضاعف في كام سنة؟'},
+ {id:'2_tLrvqq8-0', title:'جرب تصرف كاش أسبوع'},
+ {id:'CclFoRaZOsQ', title:'فلوسك رايحة فين؟'},
  {id:'OcqYynlIOaU', title:'قاعدة الـ٢٤ ساعة'},
  {id:'FhFKCOe2HvE', title:'قاعدة ٥٠ و٣٠ و٢٠ بالبلدي'},
  {id:'t0K6n_ddao4', title:'صندوق الطوارئ في ٣٤ ثانية'},
