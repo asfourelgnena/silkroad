@@ -77,6 +77,8 @@ h2{font-family:'Amiri',serif;font-size:40px;line-height:1.3;margin:0 0 8px;color
 .vcard{position:relative;padding:0;overflow:hidden;gap:0}
 .vcard .thumb{position:relative;aspect-ratio:16/9;background:#000}
 .vcard .thumb img{width:100%;height:100%;object-fit:cover}
+#sk-shorts .vcard .thumb{aspect-ratio:9/16}
+#sk-shorts .vcard .thumb.noimg{aspect-ratio:9/16}
 .vcard .thumb .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(232,196,106,.94);color:#2b1a0c;display:flex;align-items:center;justify-content:center;font-size:18px;padding-inline-start:3px}
 .vcard .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .vcard h3{font-size:21px;line-height:1.5}
@@ -288,10 +290,11 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
     if(el.parentNode){el.parentNode.classList.add('noimg')}
     el.style.display='none';
   };
-  function thumb(item,title){
+  function thumb(item,title,oar){
     var b='https://i.ytimg.com/vi/'+encodeURIComponent(item.id)+'/';
-    var src=item.thumb?item.thumb:(b+'maxresdefault.jpg');
-    return '<img src="'+src+'" data-fb="'+b+'hqdefault.jpg" alt="'+esc(title)+'" loading="lazy" width="1280" height="720" onerror="skImgErr(this)">';
+    var src=item.thumb?item.thumb:(oar?(b+'oardefault.jpg'):(b+'maxresdefault.jpg'));
+    var w=oar?1080:1280,h=oar?1920:720;
+    return '<img src="'+src+'" data-fb="'+b+'hqdefault.jpg" alt="'+esc(title)+'" loading="lazy" width="'+w+'" height="'+h+'" onerror="skImgErr(this)">';
   }
   function firstPublic(){
     var v=C.videos||[],i;
@@ -320,7 +323,7 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
   function renderShorts(){
     var host=document.getElementById('sk-shorts');if(!host){return}
     host.innerHTML=(C.shorts||[]).map(function(s){
-      return '<a class="card vcard" href="https://www.youtube.com/shorts/'+esc(s.id)+'" rel="noopener" target="_blank"><div class="thumb">'+thumb(s,s.title)+'<span class="play">▶</span></div><div class="body"><span class="tag">شورت</span><h3>'+esc(s.title)+'</h3><span class="more">شاهد الشورت</span></div></a>';
+      return '<a class="card vcard" href="https://www.youtube.com/shorts/'+esc(s.id)+'" rel="noopener" target="_blank"><div class="thumb">'+thumb(s,s.title,true)+'<span class="play">▶</span></div><div class="body"><span class="tag">شورت</span><h3>'+esc(s.title)+'</h3><span class="more">شاهد الشورت</span></div></a>';
     }).join('');
   }
   function renderPosts(){
