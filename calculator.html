@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5ecd6">
 <title>حاسبة الفائدة التراكمية | طريق الحرير</title>
-<meta name="description" content="حاسبة فايدة تراكمية بالعربي: اكتب المبلغ الابتدائي والإضافة الشهرية والعائد وعدد السنين، وشوف المبلغ النهائي وإجمالي الأرباح ورسم بياني للنمو.">
+<meta name="description" content="حاسبة فايدة تراكمية بالعربي: اكتب المبلغ الابتدائي والإضافة الشهرية والعائد وتكراره وعدد السنين ومعدل التضخم، وشوف المبلغ النهائي وإجمالي الأرباح والقيمة الحقيقية ورسم بياني للنمو.">
 <link rel="canonical" href="https://asfourelgnena.github.io/silkroad/calculator.html">
 <meta property="og:title" content="حاسبة الفائدة التراكمية | طريق الحرير">
 <meta property="og:description" content="شوف فلوسك بتكبر إزاي مع الوقت: مبلغ نهائي، إجمالي المدفوع، إجمالي الأرباح، ورسم بياني بيتحدث لوحده.">
@@ -169,24 +169,48 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-weight:800;font-size:15px;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .field .unit{font-weight:600;color:var(--ink2);font-size:13px}
-.field input{font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);background:#fff9ea;border:1.5px solid #cfae6a;border-radius:10px;padding:11px 14px;width:100%;outline:none;-moz-appearance:textfield;appearance:textfield}
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,63,.22)}
-.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field input[type=number]{font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);background:#fff9ea;border:1.5px solid #cfae6a;border-radius:10px;padding:11px 14px;width:100%;outline:none;-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,63,.22)}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .hintline{color:var(--ink2);font-size:14px;margin:16px 0 0;line-height:1.7}
 .res-main{background:linear-gradient(180deg,#3a2410,#2b1a0c);border-radius:14px;padding:20px 22px;text-align:center;color:#eadcbc}
 .res-main span{display:block;font-size:15px;opacity:.92;margin-bottom:4px}
 .res-main strong{display:block;font-family:'Cairo',Tahoma,sans-serif;font-weight:800;font-size:clamp(30px,7.4vw,46px);line-height:1.25;color:var(--gold2);word-break:break-word;letter-spacing:.5px}
 .res-main .cur{font-size:15px;color:#cdb98a}
+.res-main strong.lng{font-size:clamp(20px,4.6vw,30px)}
+.res-main strong.xlng{font-size:clamp(15px,3.4vw,22px)}
 .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .res-grid>div{background:#fff9ea;border:1px solid #e0c99a;border-radius:12px;padding:12px 14px;text-align:center}
 .res-grid span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.5}
 .res-grid b{font-size:23px;color:var(--ink);font-weight:800;white-space:nowrap;letter-spacing:.3px}
 .res-grid .u{font-style:normal;font-size:12.5px;color:var(--ink2);font-weight:600;margin-inline-start:3px;white-space:nowrap}
+.field.wide{grid-column:1/-1}
+.seglbl{font-size:12.5px;font-weight:700;color:#8a7350}
+.seg{display:flex;gap:4px;background:#f0e2bf;border:1px solid #d8c295;border-radius:10px;padding:3px}
+.seg label{display:block;flex:1;justify-content:initial;margin:0;position:relative}
+.seg label span{display:block;text-align:center;font-size:13.5px;font-weight:800;color:var(--ink2);padding:6px 2px;border-radius:8px;cursor:pointer;line-height:1.4}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0;pointer-events:none}
+.seg input:checked+span{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b1a0c;box-shadow:0 1px 3px rgba(43,26,12,.18)}
+.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+.field.wide label{justify-content:flex-start;gap:8px}
+.field input[type=number]::placeholder{font-weight:600;font-size:15px;color:#9a8259;opacity:1}
+.field .opt{font-weight:600;font-size:12.5px;color:#8a7350;border:1px solid #d8c295;border-radius:20px;padding:1px 9px}
+.realbox{margin-top:12px;background:#fff9ea;border:1px dashed #c9973f;border-radius:12px;padding:14px 16px;text-align:center}
+.realbox .rt{display:block;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.realbox b{font-size:27px;color:var(--ink);font-weight:800;white-space:nowrap;letter-spacing:.3px;display:inline-block;margin-top:2px}
+.realbox .u{font-style:normal;font-size:12.5px;color:var(--ink2);font-weight:600;margin-inline-start:3px}
+.realbox .rn{margin:8px 0 0;font-size:13px;color:var(--ink2);line-height:1.7}
+.realbox.warn{border-color:#b4552d}
+.realbox.warn b{color:#a8451f}
+.legend .l3{background:#9c8256;opacity:.8}
+.inflnote{margin:22px 0 0;background:var(--paper2);border:1px solid #cfae6a;border-radius:12px;padding:14px 18px;font-size:15px;color:var(--ink2);line-height:1.9;max-width:900px}
+.inflnote b{color:var(--ink)}
 .chart-wrap{margin-top:18px;background:#fff9ea;border:1px solid #e0c99a;border-radius:12px;padding:8px 10px 4px}
 .unitnote{margin:0 2px 2px;font-size:12.5px;color:#8a7350;text-align:right}
 #chart{width:100%;height:auto;display:block;direction:ltr}
 .legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin-top:10px}
 .legend span{display:inline-flex;align-items:center}
+.legend span[hidden],.realbox[hidden]{display:none}
 .legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
 .legend .l1{background:var(--gold)}
 .legend .l2{background:#7a5326}
@@ -214,6 +238,7 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
  .fields{grid-template-columns:1fr}
  .res-grid{grid-template-columns:1fr 1fr}
  .res-grid b{font-size:20px}
+ .realbox b{font-size:23px}
  .res-grid span{font-size:13px}
  .steps{grid-template-columns:1fr}
  .explain{padding:40px 0}
@@ -241,7 +266,7 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
 <header class="phead"><div class="wrap">
   <span class="eyebrow">أداة مجانية</span>
   <h1>حاسبة الفائدة التراكمية</h1>
-  <p class="lead">شوف فلوسك بتكبر إزاي مع الوقت: اكتب المبلغ اللي بتبدأ بيه، واللي بتضيفه كل شهر، والعائد المتوقع وعدد السنين. الحساب بيتحدث لوحده وأنت بتكتب.</p>
+  <p class="lead">شوف فلوسك بتكبر إزاي مع الوقت: اكتب المبلغ اللي بتبدأ بيه، واللي بتضيفه كل شهر، والعائد المتوقع وتكراره وعدد السنين، ومعدل التضخم لو حبيت. الحساب بيتحدث لوحده وأنت بتكتب.</p>
   <div class="orn"><i></i><b></b><i></i></div>
 </div></header>
 
@@ -264,13 +289,23 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
         <div class="field">
           <label for="in-r">العائد السنوي المتوقع <span class="unit">٪</span></label>
           <input id="in-r" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="15">
+          <span class="seglbl">تكرار إضافة العائد</span>
+          <div class="seg" role="radiogroup" aria-label="تكرار إضافة العائد">
+            <label><input type="radio" name="freq" value="1"><span>سنوي</span></label>
+            <label><input type="radio" name="freq" value="12" checked><span>شهري</span></label>
+            <label><input type="radio" name="freq" value="365"><span>يومي</span></label>
+          </div>
         </div>
         <div class="field">
           <label for="in-y">عدد السنين <span class="unit">سنة</span></label>
           <input id="in-y" type="number" inputmode="numeric" min="0" max="50" step="1" value="10">
         </div>
+        <div class="field wide">
+          <label for="in-i">معدل التضخم السنوي <span class="unit">٪</span><span class="opt">اختياري</span></label>
+          <input id="in-i" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="سيبه فاضي لو مش عايز تحسب التضخم" aria-describedby="infl-help">
+        </div>
       </div>
-      <p class="hintline" id="calc-hint">جرّب تغيّر الأرقام: النتيجة والرسم البياني بيتحدثوا على طول. الحاسبة بتفترض إنك بتضيف المبلغ في آخر كل شهر.</p>
+      <p class="hintline" id="calc-hint">جرّب تغيّر الأرقام: النتيجة والرسم البياني بيتحدثوا على طول. الحاسبة بتفترض إنك بتضيف المبلغ في آخر كل شهر، والعائد بيتحسب حسب التكرار اللي تختاره.</p>
     </div>
 
     <div class="panel">
@@ -278,6 +313,11 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
         <span>المبلغ النهائي بعد <b id="r-years">10</b> سنة</span>
         <strong id="r-final">0</strong>
         <span class="cur">جنيه مصري</span>
+      </div>
+      <div class="realbox" id="realbox" hidden>
+        <span class="rt">القيمة الحقيقية: قوة شراء الرقم الاسمي اللي فوق بأسعار النهارده</span>
+        <b id="r-real">0</b><i class="u">جنيه</i>
+        <p class="rn" id="realnote"></p>
       </div>
       <div class="res-grid">
         <div><span>اللي دفعته من جيبك</span><b id="r-cont">0</b><i class="u">جنيه</i></div>
@@ -287,11 +327,12 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
         <p class="unitnote" id="unitnote"></p>
         <svg id="chart" viewBox="0 0 680 320" role="img" aria-label="رسم بياني لنمو المبلغ مع السنين"></svg>
       </div>
-      <div class="legend"><span><i class="l1"></i>الرصيد مع الفايدة</span><span><i class="l2"></i>اللي دفعته</span></div>
+      <div class="legend"><span><i class="l1"></i>الرصيد مع الفايدة</span><span><i class="l2"></i>اللي دفعته</span><span id="lg-real" hidden><i class="l3"></i>القيمة الحقيقية بعد التضخم</span></div>
       <p class="rule72" id="rule72"></p>
     </div>
 
   </div>
+  <p class="inflnote" id="infl-help"><b>التضخم يعني إيه؟</b> التضخم هو ارتفاع الأسعار سنة ورا سنة، يعني الجنيه اللي في إيدك النهارده هيشتري أقل بعد سنين. عشان كده الرقم الاسمي مش كل الحكاية: اللي يهم فعليًا هو قوة شرائه. مثال: 100,000 جنيه بعد 10 سنين وتضخم 12٪ قيمتهم النهارده حوالي 32,200 جنيه بس، والتضخم يكون أكل الفرق. اكتب نسبة التضخم فوق، وهتلاقي القيمة الحقيقية ظهرت لوحدها.</p>
 </div></section>
 
 <section class="alt explain"><div class="wrap">
@@ -306,11 +347,12 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
 
   <h3>مثال محسوب</h3>
   <div class="exbox">
-    <p>بدأت بـ10,000 جنيه، وضفت 1,000 جنيه كل شهر، بعائد 15٪ في السنة لمدة 10 سنين: بتدفع من جيبك 130,000 جنيه، وبيبقى معاك حوالي <b>319,619 جنيه</b>، يعني أرباح حوالي 189,619 جنيه.</p>
-    <p>نفس المثال بعائد 10٪ بس: الرقم بينزل لحوالي 231,915 جنيه. الفرق كله جاي من نسبة العائد، مش من المبلغ اللي بتدفعه.</p>
+    <p>بدأت بـ10,000 جنيه، وضفت 1,000 جنيه كل شهر، بعائد 15٪ في السنة لمدة 10 سنين: بتدفع من جيبك 130,000 جنيه، وبالتركيب الشهري بيبقى معاك حوالي <b>319,619 جنيه</b>، يعني أرباح حوالي 189,619 جنيه.</p>
+    <p>نفس المثال بالتركيب السنوي بيطلع حوالي 300,428 جنيه، وبالشهري 319,619 جنيه، وباليومي حوالي 323,319 جنيه — يعني كل ما التكرار يزيد، العائد الفعلي يزيد، والفرق بين السنوي واليومي 22,891 جنيه في نفس المثال.</p>
+    <p>نفس المثال بعائد 10٪ بس (تركيب شهري): الرقم بينزل لحوالي 231,915 جنيه. الفرق كله جاي من نسبة العائد، مش من المبلغ اللي بتدفعه.</p>
     <p>ولو حطيت الفلوس في مكان من غير أي عائد، هتجمع 130,000 جنيه بس — اللي دفعته بالظبط.</p>
   </div>
-  <p class="note">الحاسبة بتفترض عائد ثابت طول المدة، والفايدة بتتضاف كل شهر، والإضافة بتحصل في آخر الشهر. الأرقام تقديرية للتخطيط، والعائد الحقيقي بيزيد وينقص ومش مضمون. الحاسبة أداة توضيح، مش نصيحة استثمارية.</p>
+  <p class="note">الحاسبة بتفترض عائد ثابت طول المدة، والفايدة بتتضاف حسب التكرار اللي تختاره. في التركيب السنوي كل إضافة شهرية بتاخد عائد الجزء الباقي من السنة (إضافة يناير بتاخد عائد 11 شهر، وإضافة ديسمبر من غير عائد في سنتها)، وفي الشهري الفايدة بتتضاف آخر كل شهر، وفي اليومي كل يوم (365 يوم في السنة) والإضافة الشهرية بتتقسم على أيام الشهر. كل ما التركيب يبقى أسرع، العائد الفعلي بيزيد ولو النسبة المكتوبة هي هي. الأرقام تقديرية للتخطيط، والعائد الحقيقي بيزيد وينقص ومش مضمون. الحاسبة أداة توضيح، مش نصيحة استثمارية.</p>
 </div></section>
 </main>
 
@@ -341,8 +383,9 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
 
 <script>
 (function(){
-  var P=document.getElementById('in-p'),M=document.getElementById('in-m'),R=document.getElementById('in-r'),Y=document.getElementById('in-y');
+  var P=document.getElementById('in-p'),M=document.getElementById('in-m'),R=document.getElementById('in-r'),Y=document.getElementById('in-y'),I=document.getElementById('in-i');
   var oF=document.getElementById('r-final'),oC=document.getElementById('r-cont'),oG=document.getElementById('r-grow'),oY=document.getElementById('r-years');
+  var oR=document.getElementById('r-real'),rb=document.getElementById('realbox'),rn=document.getElementById('realnote'),lgR=document.getElementById('lg-real');
   var svg=document.getElementById('chart'),r72=document.getElementById('rule72'),noteEl=document.getElementById('unitnote');
   if(!P||!svg){return}
   function num(el,def,min,max){var v=parseFloat(el.value);if(!isFinite(v)){return def}if(v<min){v=min}if(v>max){v=max}return v}
@@ -350,7 +393,7 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
   function fmt1(n){try{return n.toLocaleString('en-US',{maximumFractionDigits:1})}catch(e){return String(Math.round(n*10)/10)}}
   function unitFor(maxV){if(maxV>=1e9){return {f:1e9,n:'القيمة بالمليار جنيه'}}if(maxV>=1e6){return {f:1e6,n:'القيمة بالمليون جنيه'}}if(maxV>=1e4){return {f:1000,n:'القيمة بالألف جنيه'}}return {f:1,n:'القيمة بالجنيه'}}
   function scaled(v,f){return f===1?fmt(v):fmt1(v/f)}
-  function draw(series,cser){
+  function draw(series,cser,rser){
     var n=series.length,i,g;
     var CW=Math.round(svg.clientWidth||(svg.parentNode?svg.parentNode.clientWidth:0)||640);
     if(!(CW>0)){CW=640}
@@ -380,6 +423,11 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
     var area=d+' L '+X(n-1).toFixed(1)+' '+(H-PB)+' L '+X(0).toFixed(1)+' '+(H-PB)+' Z';
     out.push('<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9973f" stop-opacity=".42"/><stop offset="1" stop-color="#c9973f" stop-opacity=".04"/></linearGradient></defs>');
     out.push('<path d="'+area+'" fill="url(#cg)"/>');
+    if(rser&&rser.length===n){
+      var dr='M '+X(0).toFixed(1)+' '+Yc(rser[0]).toFixed(1);
+      for(i=1;i<n;i++){dr+=' L '+X(i).toFixed(1)+' '+Yc(rser[i]).toFixed(1)}
+      out.push('<path d="'+dr+'" fill="none" stroke="#9c8256" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>');
+    }
     var dc='M '+X(0).toFixed(1)+' '+Yc(cser[0]).toFixed(1);
     for(i=1;i<n;i++){dc+=' L '+X(i).toFixed(1)+' '+Yc(cser[i]).toFixed(1)}
     out.push('<path d="'+dc+'" fill="none" stroke="#7a5326" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>');
@@ -400,16 +448,66 @@ footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px;display:blo
   }
   function render(){
     var p=num(P,0,0,100000000),m=num(M,0,0,1000000),r=num(R,0,0,60),y=Math.round(num(Y,0,0,50));
-    var mr=r/100/12,bal=p,cont=p,series=[p],cser=[p],i,mo=y*12;
-    for(i=1;i<=mo;i++){bal=bal*(1+mr)+m;cont+=m;if(i%12===0){series.push(bal);cser.push(cont)}}
-    oF.textContent=fmt(bal);oC.textContent=fmt(cont);oG.textContent=fmt(bal-cont);oY.textContent=fmt(y);
+    var n=12,rads=document.getElementsByName('freq'),ri;
+    for(ri=0;ri<rads.length;ri++){if(rads[ri].checked){n=parseInt(rads[ri].value,10);break}}
+    if(n!==1&&n!==365){n=12}
+    var rr=r/100,bal=p,cont=p,series=[p],cser=[p],i,yy,k,mm,di,mr;
+    if(n===1){
+      for(yy=0;yy<y;yy++){
+        var add=0;
+        for(k=1;k<=12;k++){add+=m*Math.pow(1+rr,(12-k)/12)}
+        bal=bal*(1+rr)+add;cont+=12*m;series.push(bal);cser.push(cont);
+      }
+    }else if(n===365){
+      var DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+      for(yy=0;yy<y;yy++){
+        for(mm=0;mm<12;mm++){
+          var dd=DAYS[mm],per=m/dd;
+          for(di=0;di<dd;di++){bal=bal*(1+rr/365)+per}
+          cont+=m;
+        }
+        series.push(bal);cser.push(cont);
+      }
+    }else{
+      mr=rr/12;
+      for(i=1;i<=y*12;i++){bal=bal*(1+mr)+m;cont+=m;if(i%12===0){series.push(bal);cser.push(cont)}}
+    }
+    oF.textContent=fmt(bal);
+    oF.classList.remove('lng','xlng');
+    var FL=(oF.textContent||'').length;
+    if(FL>23){oF.classList.add('xlng')}else if(FL>15){oF.classList.add('lng')}
+    oC.textContent=fmt(cont);oG.textContent=fmt(bal-cont);oY.textContent=fmt(y);
     r72.textContent=(r>0)?('بقاعدة 72: عند عائد '+fmt1(r)+'٪ فلوسك بتتضاعف تقريبًا كل '+fmt1(72/r)+' سنة.'):'من غير عائد، اللي معاك هو اللي بتدفعه بس.';
-    draw(series,cser);
+    var hasInf=false,inf=0,raw=(I&&I.value)?String(I.value).trim():'';
+    if(raw!==''){var iv=parseFloat(raw);if(isFinite(iv)){hasInf=true;inf=Math.max(0,Math.min(100,iv))}}
+    var rser=null;
+    if(hasInf){
+      var g=1+inf/100,rser2=[],realF,lost,diff;
+      for(i=0;i<series.length;i++){rser2.push(series[i]/Math.pow(g,i))}
+      rser=rser2;
+      realF=bal/Math.pow(g,y);lost=bal-realF;diff=realF-cont;
+      if(rb){rb.hidden=false;rb.classList.toggle('warn',diff<0)}
+      if(lgR){lgR.hidden=false}
+      if(oR){oR.textContent=(realF>0&&realF<1)?'أقل من 1':fmt(realF)}
+      if(rn){
+        if(inf<=0){rn.textContent='التضخم صفر، فالقيمة الحقيقية هي نفس القيمة الاسمية.'}
+        else if(diff<0){rn.textContent='التضخم بياكل '+fmt(lost)+' جنيه من الرقم الاسمي. قوة الشراء الحقيقية أقل من اللي دفعته بـ '+fmt(-diff)+' جنيه: الفلوس كسبت اسميًا وخسرت قوتها الشرائية.'}
+        else{rn.textContent='التضخم بياكل '+fmt(lost)+' جنيه من الرقم الاسمي. اللي اتحفظ فعليًا من قوتك الشرائية: '+fmt(diff)+' جنيه فوق اللي دفعته.'}
+      }
+    }else{
+      if(rb){rb.hidden=true;rb.classList.remove('warn')}
+      if(lgR){lgR.hidden=true}
+      if(rn){rn.textContent=''}
+      if(oR){oR.textContent='0'}
+    }
+    draw(series,cser,rser);
   }
   ['input','change'].forEach(function(ev){
-    [P,M,R,Y].forEach(function(el){if(el){el.addEventListener(ev,render)}});
+    [P,M,R,Y,I].forEach(function(el){if(el){el.addEventListener(ev,render)}});
   });
   var rt;
+  var fr=document.querySelectorAll('input[name=freq]'),fj;
+  for(fj=0;fj<fr.length;fj++){fr[fj].addEventListener('change',render)}
   window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,180)});
   render();
 
