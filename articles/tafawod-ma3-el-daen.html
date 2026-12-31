@@ -8,7 +8,7 @@
 <meta property="og:title" content="مكالمة واحدة نزّلت فايدة ١٠ آلاف من ٢٨٩٩ لـ١٩٧٨ جنيه | طريق الحرير">
 <meta property="og:description" content="دين ١٠٠٠٠ جنيه بفايدة ٢٤٪ وقسط ٥٠٠: ٢٦ شهر وفايدة ٢٨٩٩. ولو الفايدة نزلت ١٨٪ بنفس القسط: ٢٤ شهر وفايدة ١٩٧٨. الحساب كامل، وإيه اللي تجهزه قبل ما تكلم الدائن.">
 <style>
-:root{--bg:#0c1626;--bg2:#111f35;--card:#15263f;--accent:#e8a33d;--accent2:#b5532e;--text:#f6eee0;--muted:#b9c0cc;--line:#2a3f5f}
+:root{--bg:#ebdcb8;--bg2:#f5ecd6;--card:#fbf5e4;--accent:#7a4a12;--accent2:#c9973f;--text:#2b1a0c;--muted:#5b4426;--line:#cfae6a;--ink:#2b1a0c;--ink2:#5b4426;--gold:#c9973f;--gold2:#e8c46a;--paper:#f5ecd6;--paper2:#ebdcb8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden}
@@ -156,6 +156,29 @@ footer .counter img{display:inline-block;vertical-align:middle}
 .art-nav{border-top:2px solid var(--line);color:var(--muted)}
 .art-nav a{color:var(--accent)}
 .crumb{color:var(--muted)}.crumb a{color:var(--accent)}
+
+/* Light paper treatment: distinct from the home page, within the brand palette. */
+.bar,.sk-nav{background:var(--bg2)}
+.bar{border-bottom:2px solid var(--accent2)}
+.sk-nav{border-top:1px solid var(--accent2)}
+.sk-nav a:hover,.sk-nav a.on{background:var(--paper2);color:var(--ink)}
+.band{background:var(--bg2)}
+.btn{background:var(--accent2);color:var(--ink);box-shadow:0 4px 0 var(--accent)}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent);box-shadow:none}
+.card .play,#top{background:#e8c46a;color:var(--ink)}
+.soon,.art-kicker{background:var(--accent2);color:var(--ink)}
+.art-table th{background:var(--bg2);color:var(--accent);border-bottom:2px solid var(--line)}
+.art-table tr.me td{background:rgba(201,151,63,.16);color:var(--ink2)}
+.note-box{background:var(--bg2);border-color:var(--accent2);color:var(--ink2)}
+.src-box{background:var(--card);border-color:var(--line)}
+.art-nav{color:var(--ink2)}
+.art-nav a,.crumb a,.src-box a,.art-body a{color:var(--accent);text-decoration:underline}
+.art-cap,.art-fig figcaption{color:var(--ink2);opacity:1}
+.art-meta,.crumb{color:var(--ink2);opacity:1}
+.cta-box,.big-cta{background:linear-gradient(135deg,#e8c46a,#c9973f);color:var(--ink)}
+.cta-box h3,.big-cta h2{color:var(--ink)}
+.cta-box .btn{background:var(--ink);color:var(--bg2);box-shadow:0 4px 0 rgba(43,26,12,.2)}
+footer{background:var(--bg2);color:var(--ink2);border-top:2px solid var(--accent2)}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=20261231">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png?v=20261231">
